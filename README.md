@@ -1,5 +1,5 @@
 # Projeto de Introdução à Programação
-## Byte: O Resgate do Papai Noel
+### Byte: O Resgate do Papai Noel
 
 Jogo 2D em Python (pygame), feito em grupo para a disciplina de Introdução a Programação.
 
