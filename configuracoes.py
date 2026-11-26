@@ -1,0 +1,1 @@
+#constantes (tamanho, FPS, cores)

@@ -1,0 +1,1 @@
+#classe Jogador (o Byte)
