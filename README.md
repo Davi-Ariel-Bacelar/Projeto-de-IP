@@ -66,4 +66,4 @@ mas vivo. As luzes voltam. As engrenagens, uma a uma, retomam o movimento. A ofi
 
 ### Da história ao jogo
 
-![Tabela da História ao jogo](assets/Da história ao jogo.png)
+![Tabela da História ao jogo](assets/Da_historia_ao_jogo.png)
