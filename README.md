@@ -61,7 +61,9 @@ ela, nada se move.
 #### V. A sala trancada
 No fim do labirinto, Byte encontra a porta: dourada, pesada, cercada de engrenagens
 imóveis. Com a chave, ela cede. Lá dentro, ao lado do trenó, o Papai Noel espera, cansado,
-mas vivo.
-As luzes voltam. As engrenagens, uma a uma, retomam o movimento. A oficina desperta.
+mas vivo. As luzes voltam. As engrenagens, uma a uma, retomam o movimento. A oficina desperta.
 #### Mas, enquanto todos celebram, Byte nota algo que ninguém mais vê: no fundo do salão, uma única engrenagem ainda gira no sentido contrário. Teria sido mesmo um defeito?
 
+### Da história ao jogo
+
+![Tabela da História ao jogo](assets/Da história ao jogo.png)
