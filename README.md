@@ -31,7 +31,6 @@ chegou, só de que sempre esteve por perto, atento, quieto, esperando por uma no
 essa.
 Byte não sabe consertar as engrenagens. Mas tem coragem e uma certeza: a sala trancada fica
 no fim do labirinto, e todo labirinto, por pior que seja, tem fim.
-
 #### Ou o Papai Noel é resgatado, ou a noite nunca chegará ao amanhecer.
 
 #### III. O labirinto às escuras
@@ -45,5 +44,24 @@ E há o tempo. Mesmo quebradas, as engrenagens ainda sustentam uma contagem regr
 que ninguém consegue parar. Quando ela chegar ao fim, a oficina se fechará para sempre,
 com o Papai Noel lá dentro.
 
+#### IV. O que o caminho guarda
+Ao longo do labirinto, algumas coisas ficaram para trás, como se alguém tivesse deixado
+pistas.
+O *relógio.* Num beco sem saída, longe do caminho certo, repousa um relógio que parece não
+pertencer a este lugar. Quem se desvia até ele perde tempo precioso. Mas, ao tocá-lo, a
+contagem recomeça do início. Seria uma armadilha ou uma dádiva? Depende de quem
+consegue voltar.
+*O pisca-pisca.* Fios de luzes de Natal esquecidos pelo chão ainda guardam um resto de
+carga. Ao toque do Byte, eles piscam por dez segundos, em lampejos que revelam o labirinto
+e somem, deixando a escuridão voltar entre um clarão e outro. Quem quiser aproveitar
+precisa memorizar o que viu.
+*A chave.* Em algum canto, uma chave dourada espera. É a única que abre a sala selada. Sem
+ela, nada se move.
 
+#### V. A sala trancada
+No fim do labirinto, Byte encontra a porta: dourada, pesada, cercada de engrenagens
+imóveis. Com a chave, ela cede. Lá dentro, ao lado do trenó, o Papai Noel espera, cansado,
+mas vivo.
+As luzes voltam. As engrenagens, uma a uma, retomam o movimento. A oficina desperta.
+#### Mas, enquanto todos celebram, Byte nota algo que ninguém mais vê: no fundo do salão, uma única engrenagem ainda gira no sentido contrário. Teria sido mesmo um defeito?
 
