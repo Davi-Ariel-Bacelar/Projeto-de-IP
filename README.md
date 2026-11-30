@@ -67,3 +67,11 @@ mas vivo. As luzes voltam. As engrenagens, uma a uma, retomam o movimento. A ofi
 ### Da história ao jogo
 
 ![Tabela da História ao jogo](assets/Da_historia_ao_jogo.png)
+
+### O cenário: o labirinto da oficina
+O labirinto base tem duas câmaras quadradas com anéis concêntricos, ligadas por um
+corredor. O Byte entra pela caverna, à esquerda, e a sala do Papai Noel, trancada, fica na
+saída da direita. A chave está no coração da câmara da esquerda. O relógio está num beco
+sem saída da câmara da direita, fora do caminho certo.
+
+![Labirinto](assets/Labirinto.png)
