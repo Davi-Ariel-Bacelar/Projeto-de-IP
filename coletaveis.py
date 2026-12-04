@@ -1,1 +1,35 @@
 #Coletavel, Relogio, PiscaPisca, Chave, Presente
+import pygame as py
+
+class Coletavel:
+    def __init__(self, x, y, tipo):
+        self.x = x
+        self.y = y
+        self.tipo = tipo 
+
+        self.largura = 16
+        self.altura = 15
+
+        self.rect = py.Rect(self.x, self.y, self.largura,self.altura)
+
+        self.coletado= False
+
+        if self.tipo == "luzes":
+            self.cor = (255, 194, 34)
+        
+        elif self.tipo == "relogio":
+            self.cor = (101, 67, 33)
+        
+        elif self.tipo == "chave":
+            self.cor = (211, 211, 211)
+        
+    def desenhar(self, tela):
+        if not self.coletado:
+            py.draw.rect(tela, self.cor, self.rect)
+
+    def verificacao_coleta(self, jogador):
+        if self.rect.colliderect(jogador.rect):
+            self.coletado = True 
+            return True 
+
+        return False        
