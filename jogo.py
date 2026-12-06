@@ -8,7 +8,7 @@ from escuridao import criar_vinheta
 
 py.init()
 
-vinheta = criar_vinheta(1200, 600, 220, 190) #o ultimo valor é o tanto que o mapa fica escuro!!!!
+vinheta = criar_vinheta(1200, 600, 130, 255) #o ultimo valor é o tanto que o mapa fica escuro!!!!
 
 tela = py.display.set_mode((1200, 600))
 py.display.set_caption("Byte - Teste do Jogador") 
@@ -56,8 +56,7 @@ while executando:
     byte.desenhar(mundo)
 
     visao.fill((0, 0, 0))
-    visao.blit(mundo, (visao.get_width() // 2 - byte.rect.centerx,
-                       visao.get_height() // 2 - byte.rect.centery))
+    visao.blit(mundo, (visao.get_width() // 2 - byte.rect.centerx, visao.get_height() // 2 - byte.rect.centery))
     tela.blit(py.transform.scale(visao, tela.get_size()), (0, 0))
     tela.blit(vinheta, (0, 0))
     py.display.flip()
