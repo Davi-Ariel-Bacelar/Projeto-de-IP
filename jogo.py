@@ -8,7 +8,11 @@ from coletaveis import Coletavel
 py.init()
 
 tela = py.display.set_mode((1200, 600))
-py.display.set_caption("Byte - Teste do Jogador")
+py.display.set_caption("Byte - Teste do Jogador") 
+
+ZOOM = 3                                  # 1 = como hoje; maior = mais perto
+mundo = py.Surface((1300, 600))           # o mapa inteiro
+visao = py.Surface((1200 // ZOOM, 600 // ZOOM))   # o pedaço que aparece
 
 relogio = py.time.Clock()
 
@@ -42,12 +46,16 @@ while executando:
         if item.verificacao_coleta(byte):
             print(item.tipo, "coletado!")
 
-    tela.fill((0, 0, 0))
-    desenhar_paredes(tela, paredes)
-    byte.desenhar(tela)
+        mundo.fill((0, 0, 0))
+    desenhar_paredes(mundo, paredes)
     for item in coletaveis:
-        item.desenhar(tela)
+        item.desenhar(mundo)
+    byte.desenhar(mundo)
 
+    visao.fill((0, 0, 0))
+    visao.blit(mundo, (visao.get_width() // 2 - byte.rect.centerx,
+                       visao.get_height() // 2 - byte.rect.centery))
+    tela.blit(py.transform.scale(visao, tela.get_size()), (0, 0))
     py.display.flip()
 
     relogio.tick(60)
