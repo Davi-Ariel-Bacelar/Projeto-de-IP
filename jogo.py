@@ -13,7 +13,7 @@ vinheta = criar_vinheta(1200, 600, 130, 255) #o ultimo valor é o tanto que o ma
 tela = py.display.set_mode((1200, 600))
 py.display.set_caption("Byte - Teste do Jogador") 
 
-ZOOM = 3                               # 1 = como hoje; maior = mais perto
+ZOOM = 2                              # 1 = como hoje; maior = mais perto
 mundo = py.Surface((1300, 600))           # o mapa inteiro
 visao = py.Surface((1200 // ZOOM, 600 // ZOOM))   # o pedaço que aparece
 

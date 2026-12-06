@@ -17,11 +17,27 @@ class Jogador:
             self.largura,
             self.altura
         )
-    
-        self.cor = (135,206,250)
+        folha = py.image.load("assets/byte_sprites.png").convert_alpha()
+        nomes = ["baixo", "esquerda", "direita", "cima"]
+        self.quadros = {}
+        for linha, nome in enumerate(nomes):
+            self.quadros[nome] = []
+            for coluna in range(3):
+                quadro = folha.subsurface((coluna * 24, linha * 24, 24, 24))
+                self.quadros[nome].append(quadro)
+
+        self.direcao = "baixo"
+        self.andando = False
+        self.contador_anim = 0
 
     def desenhar(self, tela):
-        py.draw.rect(tela, self.cor, self.rect)
+        if self.andando:
+            indice = 1 + (self.contador_anim // 8) % 2   # alterna entre os quadros 1 e 2
+        else:
+            indice = 0   # parado
+        imagem = self.quadros[self.direcao][indice]
+        posicao = imagem.get_rect(center=self.rect.center)
+        tela.blit(imagem, posicao)
     
     def mover(self, teclas, paredes):
         dx = 0
@@ -36,6 +52,22 @@ class Jogador:
             dy -= self.velocidade
         if teclas[py.K_DOWN]:
             dy += self.velocidade
+
+        # direção e animação
+        self.andando = dx != 0 or dy != 0
+        if dx > 0:
+            self.direcao = "direita"
+        elif dx < 0:
+            self.direcao = "esquerda"
+        elif dy > 0:
+            self.direcao = "baixo"
+        elif dy < 0:
+            self.direcao = "cima"
+
+        if self.andando:
+            self.contador_anim += 1
+        else:
+            self.contador_anim = 0
 
         self.rect.x += dx
 
