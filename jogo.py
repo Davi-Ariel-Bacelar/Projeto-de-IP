@@ -4,13 +4,16 @@ import pygame as py
 from jogador import Jogador
 from labirinto import gerar_paredes, desenhar_paredes
 from coletaveis import Coletavel
+from escuridao import criar_vinheta
 
 py.init()
+
+vinheta = criar_vinheta(1200, 600, 220, 190) #o ultimo valor é o tanto que o mapa fica escuro!!!!
 
 tela = py.display.set_mode((1200, 600))
 py.display.set_caption("Byte - Teste do Jogador") 
 
-ZOOM = 3                                  # 1 = como hoje; maior = mais perto
+ZOOM = 3                               # 1 = como hoje; maior = mais perto
 mundo = py.Surface((1300, 600))           # o mapa inteiro
 visao = py.Surface((1200 // ZOOM, 600 // ZOOM))   # o pedaço que aparece
 
@@ -56,6 +59,7 @@ while executando:
     visao.blit(mundo, (visao.get_width() // 2 - byte.rect.centerx,
                        visao.get_height() // 2 - byte.rect.centery))
     tela.blit(py.transform.scale(visao, tela.get_size()), (0, 0))
+    tela.blit(vinheta, (0, 0))
     py.display.flip()
 
     relogio.tick(60)
