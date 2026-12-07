@@ -28,7 +28,7 @@ class Coletavel:
             py.draw.rect(tela, self.cor, self.rect)
 
     def verificacao_coleta(self, jogador):
-        if self.rect.colliderect(jogador.rect):
+        if  not self.coletado and self.rect.colliderect(jogador.rect):
             self.coletado = True 
             return True 
 
