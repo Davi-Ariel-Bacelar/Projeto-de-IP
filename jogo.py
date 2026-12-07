@@ -8,12 +8,12 @@ from escuridao import criar_vinheta
 
 py.init()
 
-vinheta = criar_vinheta(1200, 600, 130, 255) #o ultimo valor é o tanto que o mapa fica escuro!!!!
+vinheta = criar_vinheta(1200, 600, 130, 230) #o ultimo valor é o tanto que o mapa fica escuro!!!!
 
 tela = py.display.set_mode((1200, 600))
 py.display.set_caption("Byte - Teste do Jogador") 
 
-ZOOM = 2                              # 1 = como hoje; maior = mais perto
+ZOOM = 3                              # 1 = como hoje; maior = mais perto
 mundo = py.Surface((1300, 600))           # o mapa inteiro
 visao = py.Surface((1200 // ZOOM, 600 // ZOOM))   # o pedaço que aparece
 
@@ -35,30 +35,46 @@ coletaveis = [
 ]
 executando = True
 
+imagem_inicial = py.image.load("assets/tela_inicial.png").convert()
+estado = "inicial"
+imagem_historia = py.image.load("assets/tela_historia.png").convert()
 
 while executando:
 
     for evento in py.event.get():
         if evento.type == py.QUIT:
             executando = False
+            
+        if evento.type == py.KEYDOWN and evento.key == py.K_RETURN:
+            if estado == "inicial":
+                estado = "historia"
+            elif estado == "historia":
+                estado = "jogando"
 
     teclas = py.key.get_pressed()
 
-    byte.mover(teclas, paredes)
-    for item in coletaveis:
-        if item.verificacao_coleta(byte):
-            print(item.tipo, "coletado!")
+    if estado == "inicial":
+        tela.blit(imagem_inicial, (0, 0))
+    elif estado == "historia":
+        tela.blit(imagem_historia, (0, 0))
+    else:
+        byte.mover(teclas, paredes)
+        for item in coletaveis:
+            if item.verificacao_coleta(byte):
+                print(item.tipo, "coletado!")
 
         mundo.fill((0, 0, 0))
-    desenhar_paredes(mundo, paredes)
-    for item in coletaveis:
-        item.desenhar(mundo)
-    byte.desenhar(mundo)
 
-    visao.fill((0, 0, 0))
-    visao.blit(mundo, (visao.get_width() // 2 - byte.rect.centerx, visao.get_height() // 2 - byte.rect.centery))
-    tela.blit(py.transform.scale(visao, tela.get_size()), (0, 0))
-    tela.blit(vinheta, (0, 0))
+        desenhar_paredes(mundo, paredes)
+        for item in coletaveis:
+            item.desenhar(mundo)
+        byte.desenhar(mundo)
+
+        visao.fill((0, 0, 0))
+        visao.blit(mundo, (visao.get_width() // 2 - byte.rect.centerx, visao.get_height() // 2 - byte.rect.centery))
+        tela.blit(py.transform.scale(visao, tela.get_size()), (0, 0))
+        tela.blit(vinheta, (0, 0), special_flags=py.BLEND_RGB_MULT)
+
     py.display.flip()
 
     relogio.tick(60)

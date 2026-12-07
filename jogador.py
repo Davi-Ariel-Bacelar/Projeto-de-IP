@@ -10,7 +10,7 @@ class Jogador:
         self.largura = 15
         self.altura = 15
 
-        self.velocidade = 1
+        self.velocidade = 3
         self.rect = py.Rect(
             self.x,
             self.y,
