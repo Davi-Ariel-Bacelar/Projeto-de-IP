@@ -29,6 +29,12 @@ class Jogador:
         self.direcao = "baixo"
         self.andando = False
         self.contador_anim = 0
+        self.vivo = True
+
+    def morrer(self):
+        self.vivo = False
+        self.andando = False
+        self.contador_anim = 0
 
     def desenhar(self, tela):
         if self.andando:
@@ -39,7 +45,10 @@ class Jogador:
         posicao = imagem.get_rect(center=self.rect.center)
         tela.blit(imagem, posicao)
     
+
     def mover(self, teclas, paredes):
+        if not self.vivo:
+            return
         dx = 0
         dy = 0
 

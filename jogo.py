@@ -95,19 +95,24 @@ while executando:
             if acumulador_ms >= 1000:
                 tempo_restante -= 1
                 acumulador_ms -= 1000
+        if tempo_restante <= 0 and byte.vivo:
+            byte.morrer()
+            estado = "game_over"
+            print("byte faliceu ;=;")
 
-        byte.mover(teclas, paredes)
-        for item in coletaveis:
-            if item.verificacao_coleta(byte):
-                print(item.tipo, "coletado!")
+        if byte.vivo:
+            byte.mover(teclas, paredes)
+            for item in coletaveis:
+                if item.verificacao_coleta(byte):
+                    print(item.tipo, "coletado!")
 
-                if item.tipo == "papai_noel":
-                    estado = "vitoria"
+                    if item.tipo == "papai_noel":
+                        estado = "vitoria"
 
-                if item.tipo == "chave":
-                    paredes = gerar_paredes(mapa2)
-                    cenario = criar_cenario(paredes)
-                    print("MAPA 2 ATIVADO!")  
+                    if item.tipo == "chave":
+                        paredes = gerar_paredes(mapa2)
+                        cenario = criar_cenario(paredes)
+                        print("MAPA 2 ATIVADO!")  
 
         mundo.blit(cenario, (0, 0))
 
