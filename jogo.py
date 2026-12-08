@@ -2,7 +2,7 @@
 import pygame as py
 
 from jogador import Jogador
-from labirinto import gerar_paredes, desenhar_paredes
+from labirinto import gerar_paredes, desenhar_paredes, mapa2
 from coletaveis import Coletavel
 from configuracoes import *
 
@@ -28,16 +28,22 @@ faixa = py.image.load("assets/parede.png").convert_alpha() # carrega a tira com 
 variantes = [faixa.subsurface((i * 6, 0, 6, 6)) for i in range(4)] # corta a tira em 4 blocos de 6 x 6
 
 chao = py.image.load("assets/chao.png").convert() # carrega o piso de gelo
-cenario = py.Surface((1300, 600)) # é uma superfície vazia
+def criar_cenario(paredes):
+    cenario = py.Surface((1300, 600))
 
-for y in range(0, 600, 12): # preenche linha por linha
-    for x in range(0, 1300, 12):
-        cenario.blit(chao, (x, y))
+    # Preenche o cenário com o chão
+    for y in range(0, 600, 12):
+        for x in range(0, 1300, 12):
+            cenario.blit(chao, (x, y))
 
-for parede in paredes: # cola o bloco na posição da parede
-    indice = (parede.x // 6 + parede.y // 6) % 4
-    cenario.blit(variantes[indice], parede.topleft)
+    # Desenha as paredes
+    for parede in paredes:
+        indice = (parede.x // 6 + parede.y // 6) % 4
+        cenario.blit(variantes[indice], parede.topleft)
 
+    return cenario
+
+cenario = criar_cenario(paredes)
 
 coletaveis = [
     Coletavel(140, 124, "luzes"),
@@ -87,6 +93,11 @@ while executando:
 
                 if item.tipo == "papai_noel":
                     estado = "vitoria"
+
+                if item.tipo == "chave":
+                    paredes = gerar_paredes(mapa2)
+                    cenario = criar_cenario(paredes)
+                    print("MAPA 2 ATIVADO!")
 
         mundo.blit(cenario, (0, 0))
 
