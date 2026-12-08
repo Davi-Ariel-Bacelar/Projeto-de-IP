@@ -134,15 +134,16 @@ while executando:
             item.desenhar(mundo)
         byte.desenhar(mundo)
 
-        if tempo_luz > 0:
-            tempo_luz -= ms
-            tela.blit(mundo, (0, 0))  # labirinto inteiro, sem escuridão
-        else:
-            visao.fill((0, 0, 0))
-            visao.blit(mundo, (visao.get_width() // 2 - byte.rect.centerx,
-                       visao.get_height() // 2 - byte.rect.centery))
+        visao.fill((0, 0, 0))
+        visao.blit(mundo, (visao.get_width() // 2 - byte.rect.centerx,
+                           visao.get_height() // 2 - byte.rect.centery))
         tela.blit(py.transform.scale(visao, tela.get_size()), (0, 0))
-        tela.blit(vinheta, (0, 0), special_flags=py.BLEND_RGB_MULT)
+
+        if tempo_luz > 0:
+            tempo_luz -= ms  
+        else:
+            tela.blit(vinheta, (0, 0), special_flags=py.BLEND_RGB_MULT)
+
         hud.desenhar(tela, tempo_restante)
     py.display.flip()
 
