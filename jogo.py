@@ -13,7 +13,7 @@ py.init()
 vinheta = criar_vinheta(1200, 600, 130, escuridao) #o ultimo valor é o tanto que o mapa fica escuro!!!!
 
 tela = py.display.set_mode((1200, 600))
-py.display.set_caption("Byte - Teste do Jogador") 
+py.display.set_caption("Byte: O Resgate do Papai Noel") 
 
         
 mundo = py.Surface((1300, 600))           # o mapa inteiro
