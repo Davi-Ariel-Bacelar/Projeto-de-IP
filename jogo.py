@@ -13,7 +13,7 @@ py.init()
 vinheta = criar_vinheta(1200, 600, 130, escuridao) #o ultimo valor é o tanto que o mapa fica escuro!!!!
 
 tela = py.display.set_mode((1200, 600))
-py.display.set_caption("Byte - Teste do Jogador") 
+py.display.set_caption("Byte: O Resgate do Papai Noel") 
 
         
 mundo = py.Surface((1300, 600))           # o mapa inteiro
@@ -82,6 +82,9 @@ imagem_historia = py.image.load("assets/tela_historia.png").convert()
 imagem_vitoria = py.image.load("assets/tela_vitoria.png").convert()
 imagem_morte = py.image.load("assets/tela_game_over.png").convert()
 
+#pisca pisca acende o mapa
+tempo_luz = 0
+
 while executando:
 
     for evento in py.event.get():
@@ -137,6 +140,9 @@ while executando:
                         tempo_restante += 10
                         print("+10 segundos!")
 
+                    if item.tipo == "luzes":
+                        tempo_luz = DURACAO_LUZ
+
         mundo.blit(cenario, (0, 0))
 
         for item in coletaveis:
@@ -144,10 +150,16 @@ while executando:
         byte.desenhar(mundo)
 
         visao.fill((0, 0, 0))
-        visao.blit(mundo, (visao.get_width() // 2 - byte.rect.centerx, visao.get_height() // 2 - byte.rect.centery))
+        visao.blit(mundo, (visao.get_width() // 2 - byte.rect.centerx,
+                           visao.get_height() // 2 - byte.rect.centery))
         tela.blit(py.transform.scale(visao, tela.get_size()), (0, 0))
-        tela.blit(vinheta, (0, 0), special_flags=py.BLEND_RGB_MULT)
-        hud.desenhar(tela, tempo_restante, contagem, totais)
+
+        if tempo_luz > 0:
+            tempo_luz -= ms  
+        else:
+            tela.blit(vinheta, (0, 0), special_flags=py.BLEND_RGB_MULT)
+
+        hud.desenhar(tela, tempo_restante)
     py.display.flip()
 
     ms = relogio.tick(60)
