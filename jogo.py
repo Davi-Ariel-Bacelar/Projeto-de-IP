@@ -159,7 +159,7 @@ while executando:
         else:
             tela.blit(vinheta, (0, 0), special_flags=py.BLEND_RGB_MULT)
 
-        hud.desenhar(tela, tempo_restante)
+        hud.desenhar(tela, tempo_restante, contagem, totais)
     py.display.flip()
 
     ms = relogio.tick(60)
