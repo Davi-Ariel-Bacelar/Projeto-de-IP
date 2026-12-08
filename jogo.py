@@ -56,6 +56,8 @@ executando = True
 imagem_inicial = py.image.load("assets/tela_inicial.png").convert()
 estado = "inicial"
 imagem_historia = py.image.load("assets/tela_historia.png").convert()
+imagem_vitoria = py.image.load("assets/tela_vitoria.png").convert()
+
 
 while executando:
 
@@ -75,11 +77,16 @@ while executando:
         tela.blit(imagem_inicial, (0, 0))
     elif estado == "historia":
         tela.blit(imagem_historia, (0, 0))
+    elif estado == "vitoria":
+        tela.blit(imagem_vitoria, (0, 0))
     else:
         byte.mover(teclas, paredes)
         for item in coletaveis:
             if item.verificacao_coleta(byte):
                 print(item.tipo, "coletado!")
+
+                if item.tipo == "papai_noel":
+                    estado = "vitoria"
 
         mundo.blit(cenario, (0, 0))
 
