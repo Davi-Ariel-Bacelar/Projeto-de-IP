@@ -49,6 +49,7 @@ def criar_cenario(paredes):
 
 cenario = criar_cenario(paredes)
 
+#Adiciona os coletáveis no labirinto e faz a contagem 
 coletaveis = [
     Coletavel(434, 208, "luzes"),
     Coletavel(146, 340, "luzes"),

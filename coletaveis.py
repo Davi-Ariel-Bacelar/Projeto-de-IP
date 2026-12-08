@@ -20,6 +20,7 @@ class Coletavel:
         if not self.coletado:
             tela.blit(self.quadros[0], self.rect.topleft)
             
+    #verifica a colisão entre o jogador e o coletável        
     def verificacao_coleta(self, jogador):
         if  not self.coletado and self.rect.colliderect(jogador.rect):
             self.coletado = True 
