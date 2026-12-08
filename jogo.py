@@ -1,14 +1,14 @@
 #classe Jogo
 import pygame as py
-
 from jogador import Jogador
 from labirinto import gerar_paredes, desenhar_paredes, mapa2
 from coletaveis import Coletavel
 from configuracoes import *
-
 from escuridao import criar_vinheta
+from hud import HUD
 
 py.init()
+
 
 vinheta = criar_vinheta(1200, 600, 130, escuridao) #o ultimo valor é o tanto que o mapa fica escuro!!!!
 
@@ -21,6 +21,8 @@ visao = py.Surface((1200 // ZOOM, 600 // ZOOM))   # o pedaço que aparece
 
 relogio = py.time.Clock()
 
+hud = HUD()
+tempo_restante = TEMPO_DE_VIDA
 byte = Jogador()
 paredes = gerar_paredes()
 
@@ -109,7 +111,7 @@ while executando:
         visao.blit(mundo, (visao.get_width() // 2 - byte.rect.centerx, visao.get_height() // 2 - byte.rect.centery))
         tela.blit(py.transform.scale(visao, tela.get_size()), (0, 0))
         tela.blit(vinheta, (0, 0), special_flags=py.BLEND_RGB_MULT)
-
+        hud.desenhar(tela, tempo_restante)
     py.display.flip()
 
     relogio.tick(60)
