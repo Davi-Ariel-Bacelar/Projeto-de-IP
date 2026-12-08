@@ -1,1 +1,0 @@
-#só inicia o jogo
