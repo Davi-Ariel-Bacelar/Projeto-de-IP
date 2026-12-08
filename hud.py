@@ -16,11 +16,13 @@ class HUD:
     }
 
     for tipo in self.sprites:
-      self.sprites[tipo] = py.transform.scale(
-        self.sprites[tipo], (28, 28)
-      )
+      quadro = self.sprites[tipo].subsurface((0, 0, 16, 16))
+      self.sprites[tipo] = py.transform.scale(quadro, (32, 32))
 
   def desenhar (self, tela, tempo_restante, contagem=None, totais=None):
+    painel = (10, 10, 640, 70)
+    py.draw.rect(tela, (8, 16, 42), painel, border_radius=12)
+    py.draw.rect(tela, (224, 181, 58), painel, 3, border_radius=12)
     texto = self.font.render (str(tempo_restante), True, self.cor)
     tela.blit(texto, (20,20))
     
