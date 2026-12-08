@@ -4,6 +4,7 @@ import pygame as py
 from jogador import Jogador
 from labirinto import gerar_paredes, desenhar_paredes
 from coletaveis import Coletavel
+
 from escuridao import criar_vinheta
 
 py.init()
