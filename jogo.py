@@ -61,6 +61,19 @@ coletaveis = [
     Coletavel(300, 275, "chave"),
     Coletavel(895, 275, "papai_noel"),
 ]
+
+contagem = {
+    "luzes": 0,
+    "relogio": 0,
+    "chave": 0
+}
+
+totais = {
+    "luzes": sum(item.tipo == "luzes" for item in coletaveis),
+    "relogio": sum(item.tipo == "relogio" for item in coletaveis),
+    "chave": sum(item.tipo == "chave" for item in coletaveis) 
+}
+
 executando = True
 
 imagem_inicial = py.image.load("assets/tela_inicial.png").convert()
@@ -108,6 +121,9 @@ while executando:
                 if item.verificacao_coleta(byte):
                     print(item.tipo, "coletado!")
 
+                    if item.tipo in contagem:
+                        contagem[item.tipo] += 1
+
                     if item.tipo == "papai_noel":
                         estado = "vitoria"
 
@@ -115,7 +131,7 @@ while executando:
                         paredes = gerar_paredes(mapa2)
                         cenario = criar_cenario(paredes)
                         print("MAPA 2 ATIVADO!") 
-                         
+
                     # Adiiconar o tempo extra do coletável 
                     if item.tipo == "relogio":
                         tempo_restante += 10
@@ -131,7 +147,7 @@ while executando:
         visao.blit(mundo, (visao.get_width() // 2 - byte.rect.centerx, visao.get_height() // 2 - byte.rect.centery))
         tela.blit(py.transform.scale(visao, tela.get_size()), (0, 0))
         tela.blit(vinheta, (0, 0), special_flags=py.BLEND_RGB_MULT)
-        hud.desenhar(tela, tempo_restante)
+        hud.desenhar(tela, tempo_restante, contagem, totais)
     py.display.flip()
 
     ms = relogio.tick(60)
