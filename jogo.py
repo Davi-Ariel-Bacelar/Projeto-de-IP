@@ -23,6 +23,8 @@ relogio = py.time.Clock()
 
 hud = HUD()
 tempo_restante = TEMPO_DE_VIDA
+acumulador_ms = 0
+ms = 0
 byte = Jogador()
 paredes = gerar_paredes()
 
@@ -88,6 +90,12 @@ while executando:
     elif estado == "vitoria":
         tela.blit(imagem_vitoria, (0, 0))
     else:
+        if tempo_restante > 0:
+            acumulador_ms += ms
+            if acumulador_ms >= 1000:
+                tempo_restante -= 1
+                acumulador_ms -= 1000
+
         byte.mover(teclas, paredes)
         for item in coletaveis:
             if item.verificacao_coleta(byte):
@@ -99,7 +107,7 @@ while executando:
                 if item.tipo == "chave":
                     paredes = gerar_paredes(mapa2)
                     cenario = criar_cenario(paredes)
-                    print("MAPA 2 ATIVADO!")
+                    print("MAPA 2 ATIVADO!")  
 
         mundo.blit(cenario, (0, 0))
 
@@ -114,6 +122,6 @@ while executando:
         hud.desenhar(tela, tempo_restante)
     py.display.flip()
 
-    relogio.tick(60)
+    ms = relogio.tick(60)
 
 py.quit()
