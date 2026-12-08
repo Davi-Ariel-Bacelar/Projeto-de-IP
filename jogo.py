@@ -50,14 +50,14 @@ def criar_cenario(paredes):
 cenario = criar_cenario(paredes)
 
 coletaveis = [
-    Coletavel(140, 124, "luzes"),
-    Coletavel(254, 196, "luzes"),
-    Coletavel(752, 124, "luzes"),
-    Coletavel(932, 196, "luzes"),
-    Coletavel(434, 292, "relogio"),
-    Coletavel(170, 460, "relogio"),
-    Coletavel(1076, 292, "relogio"),
-    Coletavel(794, 460, "relogio"),
+    Coletavel(434, 208, "luzes"),
+    Coletavel(146, 340, "luzes"),
+    Coletavel(836, 154, "luzes"),
+    Coletavel(815, 409, "luzes"),
+    Coletavel(290, 88, "relogio"),
+    Coletavel(146, 424, "relogio"),
+    Coletavel(1046, 196, "relogio"),
+    Coletavel(1082, 328, "relogio"),
     Coletavel(300, 275, "chave"),
     Coletavel(895, 275, "papai_noel"),
 ]
