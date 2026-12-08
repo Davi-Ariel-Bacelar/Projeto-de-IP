@@ -11,7 +11,8 @@ class Coletavel:
         self.altura = 15
 
         self.rect = py.Rect(self.x, self.y, self.largura,self.altura)
-
+        folha = py.image.load(f"assets/{self.tipo}.png").convert_alpha()
+        self.quadros = [folha.subsurface((0, 0, 16, 16)), folha.subsurface((16, 0, 16, 16))]
         self.coletado= False
 
         if self.tipo == "luzes":
@@ -25,8 +26,8 @@ class Coletavel:
         
     def desenhar(self, tela):
         if not self.coletado:
-            py.draw.rect(tela, self.cor, self.rect)
-
+            tela.blit(self.quadros[0], self.rect.topleft)
+            
     def verificacao_coleta(self, jogador):
         if  not self.coletado and self.rect.colliderect(jogador.rect):
             self.coletado = True 
