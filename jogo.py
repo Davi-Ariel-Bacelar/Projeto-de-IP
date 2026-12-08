@@ -8,7 +8,7 @@ from escuridao import criar_vinheta
 
 py.init()
 
-vinheta = criar_vinheta(1200, 600, 130, 230) #o ultimo valor é o tanto que o mapa fica escuro!!!!
+vinheta = criar_vinheta(1200, 600, 130, 50) #o ultimo valor é o tanto que o mapa fica escuro!!!!
 
 tela = py.display.set_mode((1200, 600))
 py.display.set_caption("Byte - Teste do Jogador") 
@@ -46,8 +46,7 @@ coletaveis = [
     Coletavel(170, 460, "relogio"),
     Coletavel(1076, 292, "relogio"),
     Coletavel(794, 460, "relogio"),
-    Coletavel(494, 502, "chave"),
-    Coletavel(1034, 502, "chave")
+    Coletavel(300, 275, "chave"),
 ]
 executando = True
 
@@ -80,7 +79,7 @@ while executando:
                 print(item.tipo, "coletado!")
 
         mundo.blit(cenario, (0, 0))
-        
+
         for item in coletaveis:
             item.desenhar(mundo)
         byte.desenhar(mundo)
