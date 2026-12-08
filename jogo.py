@@ -70,7 +70,6 @@ imagem_vitoria = py.image.load("assets/tela_vitoria.png").convert()
 imagem_morte = py.image.load("assets/tela_game_over.png").convert()
 
 #pisca pisca acende o mapa
-DURACAO_LUZ = 3000  # em milissegundos (3 segundos)
 tempo_luz = 0
 
 while executando:
