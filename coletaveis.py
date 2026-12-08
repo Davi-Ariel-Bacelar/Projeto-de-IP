@@ -15,14 +15,6 @@ class Coletavel:
         self.quadros = [folha.subsurface((0, 0, 16, 16)), folha.subsurface((16, 0, 16, 16))]
         self.coletado= False
 
-        if self.tipo == "luzes":
-            self.cor = (255, 194, 34)
-        
-        elif self.tipo == "relogio":
-            self.cor = (101, 67, 33)
-        
-        elif self.tipo == "chave":
-            self.cor = (211, 211, 211)
         
     def desenhar(self, tela):
         if not self.coletado:
