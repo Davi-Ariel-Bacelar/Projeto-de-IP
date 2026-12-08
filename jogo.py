@@ -114,7 +114,12 @@ while executando:
                     if item.tipo == "chave":
                         paredes = gerar_paredes(mapa2)
                         cenario = criar_cenario(paredes)
-                        print("MAPA 2 ATIVADO!")  
+                        print("MAPA 2 ATIVADO!") 
+                         
+                    # Adiiconar o tempo extra do coletável 
+                    if item.tipo == "relogio":
+                        tempo_restante += 10
+                        print("+10 segundos!")
 
         mundo.blit(cenario, (0, 0))
 
