@@ -21,6 +21,22 @@ relogio = py.time.Clock()
 
 byte = Jogador()
 paredes = gerar_paredes()
+
+faixa = py.image.load("assets/parede.png").convert_alpha() # carrega a tira com os 4 blocos
+variantes = [faixa.subsurface((i * 6, 0, 6, 6)) for i in range(4)] # corta a tira em 4 blocos de 6 x 6
+
+chao = py.image.load("assets/chao.png").convert() # carrega o piso de gelo
+cenario = py.Surface((1300, 600)) # é uma superfície vazia
+
+for y in range(0, 600, 12): # preenche linha por linha
+    for x in range(0, 1300, 12):
+        cenario.blit(chao, (x, y))
+
+for parede in paredes: # cola o bloco na posição da parede
+    indice = (parede.x // 6 + parede.y // 6) % 4
+    cenario.blit(variantes[indice], parede.topleft)
+
+
 coletaveis = [
     Coletavel(140, 124, "luzes"),
     Coletavel(254, 196, "luzes"),
@@ -63,9 +79,8 @@ while executando:
             if item.verificacao_coleta(byte):
                 print(item.tipo, "coletado!")
 
-        mundo.fill((0, 0, 0))
-
-        desenhar_paredes(mundo, paredes)
+        mundo.blit(cenario, (0, 0))
+        
         for item in coletaveis:
             item.desenhar(mundo)
         byte.desenhar(mundo)
