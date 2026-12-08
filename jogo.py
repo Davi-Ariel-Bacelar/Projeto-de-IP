@@ -49,6 +49,7 @@ coletaveis = [
     Coletavel(1076, 292, "relogio"),
     Coletavel(794, 460, "relogio"),
     Coletavel(300, 275, "chave"),
+    Coletavel(895, 275, "papai_noel"),
 ]
 executando = True
 
