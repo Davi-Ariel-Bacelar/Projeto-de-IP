@@ -67,7 +67,7 @@ imagem_inicial = py.image.load("assets/tela_inicial.png").convert()
 estado = "inicial"
 imagem_historia = py.image.load("assets/tela_historia.png").convert()
 imagem_vitoria = py.image.load("assets/tela_vitoria.png").convert()
-
+imagem_morte = py.image.load("assets/tela_game_over.png").convert()
 
 while executando:
 
@@ -89,7 +89,9 @@ while executando:
         tela.blit(imagem_historia, (0, 0))
     elif estado == "vitoria":
         tela.blit(imagem_vitoria, (0, 0))
-    else:
+    elif estado == "morte":
+        tela.blit(imagem_morte, (0, 0))
+    elif estado == "jogando":
         if tempo_restante > 0:
             acumulador_ms += ms
             if acumulador_ms >= 1000:
@@ -97,7 +99,7 @@ while executando:
                 acumulador_ms -= 1000
         if tempo_restante <= 0 and byte.vivo:
             byte.morrer()
-            estado = "game_over"
+            estado = "morte"
             print("byte faliceu ;=;")
 
         if byte.vivo:

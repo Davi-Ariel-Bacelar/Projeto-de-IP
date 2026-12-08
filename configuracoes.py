@@ -4,4 +4,4 @@ escuridao = 50 # O tanto que o mapa fica escuro
 
 ZOOM = 1 # O tanto que o Byte consegue visualizar do mapa
 
-TEMPO_DE_VIDA = 30
+TEMPO_DE_VIDA = 10
