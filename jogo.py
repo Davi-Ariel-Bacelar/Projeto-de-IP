@@ -82,6 +82,8 @@ estado = "inicial"
 imagem_historia = py.image.load("assets/tela_historia.png").convert()
 imagem_vitoria = py.image.load("assets/tela_vitoria.png").convert()
 imagem_morte = py.image.load("assets/tela_game_over.png").convert()
+py.mixer.music.load("assets/musica_labirinto.wav")
+py.mixer.music.set_volume(0.5)
 
 #pisca pisca acende o mapa
 tempo_luz = 0
@@ -97,6 +99,7 @@ while executando:
                     estado = "historia"
                 elif estado == "historia":
                     estado = "jogando"
+                    py.mixer.music.play(-1)
                 elif estado == "vitoria" or estado == "morte":
                     tempo_restante = TEMPO_DE_VIDA
                     acumulador_ms = 0
@@ -131,6 +134,7 @@ while executando:
         if tempo_restante <= 0 and byte.vivo:
             byte.morrer()
             estado = "morte"
+            py.mixer.music.stop()
             print("byte faliceu ;=;")
 
         if byte.vivo:
