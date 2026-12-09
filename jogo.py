@@ -90,16 +90,30 @@ while executando:
 
     for evento in py.event.get():
         if evento.type == py.QUIT:
-            executando = False
-            
-        if evento.type == py.KEYDOWN and evento.key == py.K_RETURN:
-            if estado == "inicial":
-                estado = "historia"
-            elif estado == "historia":
-                estado = "jogando"
-
+            executando = False    
+        if evento.type == py.KEYDOWN:
+            if evento.key == py.K_RETURN:
+                if estado == "inicial":
+                    estado = "historia"
+                elif estado == "historia":
+                    estado = "jogando"
+                elif estado == "vitoria" or estado == "morte":
+                    tempo_restante = TEMPO_DE_VIDA
+                    acumulador_ms = 0
+                    tempo_luz = 0
+                    byte = Jogador()
+                    paredes = gerar_paredes()
+                    cenario = criar_cenario(paredes)
+                    for item in coletaveis:
+                        item.coletado = False
+                    for tipo in contagem:
+                        contagem[tipo] = 0
+                    estado = "jogando"
+            elif evento.key == py.K_ESCAPE:
+                if estado == "vitoria" or estado == "morte":
+                    executando = False
+                    
     teclas = py.key.get_pressed()
-
     if estado == "inicial":
         tela.blit(imagem_inicial, (0, 0))
     elif estado == "historia":
