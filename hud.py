@@ -9,7 +9,7 @@ class HUD:
 
     self.font_contagem = py.font.SysFont("Arial", 22, bold=True)
 
-    #Adicionar contagem dos elementos na tela
+    #adicionar contagem dos elementos na tela
     self.sprites = {
       "luzes": py.image.load("assets/luzes.png").convert_alpha(),
       "relogio": py.image.load("assets/relogio.png").convert_alpha(),

@@ -49,7 +49,7 @@ def criar_cenario(paredes):
 
 cenario = criar_cenario(paredes)
 
-#Adiciona os coletáveis no labirinto e faz a contagem 
+#adiciona os coletáveis no labirinto e faz a contagem 
 coletaveis = [
     Coletavel(434, 208, "luzes"),
     Coletavel(146, 340, "luzes"),
@@ -136,7 +136,7 @@ while executando:
                         cenario = criar_cenario(paredes)
                         print("MAPA 2 ATIVADO!") 
 
-                    # Adiiconar o tempo extra do coletável 
+                    # adicionar o tempo extra do coletável 
                     if item.tipo == "relogio":
                         tempo_restante += 10
                         print("+10 segundos!")
