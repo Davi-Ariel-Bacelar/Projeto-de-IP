@@ -1,8 +1,8 @@
 #constantes (tamanho, FPS, cores)
 
-escuridao = 255 # O tanto que o mapa fica escuro
+escuridao = 250 # O tanto que o mapa fica escuro
 
-ZOOM = 3 # O tanto que o Byte consegue visualizar do mapa
+ZOOM = 2 # O tanto que o Byte consegue visualizar do mapa
 
 TEMPO_DE_VIDA = 45
 

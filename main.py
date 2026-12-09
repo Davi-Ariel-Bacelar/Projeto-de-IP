@@ -82,6 +82,8 @@ estado = "inicial"
 imagem_historia = py.image.load("assets/tela_historia.png").convert()
 imagem_vitoria = py.image.load("assets/tela_vitoria.png").convert()
 imagem_morte = py.image.load("assets/tela_game_over.png").convert()
+py.mixer.music.load("assets/musica_labirinto.wav")
+py.mixer.music.set_volume(0.5)
 
 #pisca pisca acende o mapa
 tempo_luz = 0
@@ -90,16 +92,31 @@ while executando:
 
     for evento in py.event.get():
         if evento.type == py.QUIT:
-            executando = False
-            
-        if evento.type == py.KEYDOWN and evento.key == py.K_RETURN:
-            if estado == "inicial":
-                estado = "historia"
-            elif estado == "historia":
-                estado = "jogando"
-
+            executando = False    
+        if evento.type == py.KEYDOWN:
+            if evento.key == py.K_RETURN:
+                if estado == "inicial":
+                    estado = "historia"
+                elif estado == "historia":
+                    estado = "jogando"
+                    py.mixer.music.play(-1)
+                elif estado == "vitoria" or estado == "morte":
+                    tempo_restante = TEMPO_DE_VIDA
+                    acumulador_ms = 0
+                    tempo_luz = 0
+                    byte = Jogador()
+                    paredes = gerar_paredes()
+                    cenario = criar_cenario(paredes)
+                    for item in coletaveis:
+                        item.coletado = False
+                    for tipo in contagem:
+                        contagem[tipo] = 0
+                    estado = "jogando"
+            elif evento.key == py.K_ESCAPE:
+                if estado == "vitoria" or estado == "morte":
+                    executando = False
+                    
     teclas = py.key.get_pressed()
-
     if estado == "inicial":
         tela.blit(imagem_inicial, (0, 0))
     elif estado == "historia":
@@ -117,6 +134,7 @@ while executando:
         if tempo_restante <= 0 and byte.vivo:
             byte.morrer()
             estado = "morte"
+            py.mixer.music.stop()
             print("byte faliceu ;=;")
 
         if byte.vivo:
