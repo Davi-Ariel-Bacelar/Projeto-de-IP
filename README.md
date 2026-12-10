@@ -1,6 +1,6 @@
-# 🎄 Byte: O Resgate do Papai Noel
+<h1 align="center">🎄 Byte: O Resgate do Papai Noel</h1>
 
-![Tela inicial do jogo](assets/tela_inicial.png)
+<h2 align="center">Projeto de Introdução à Programação - S.I. (2026.2)</h2>
 
 ## 1. Sobre o projeto
 
@@ -8,9 +8,20 @@
 
 A ideia foi juntar tudo o que a disciplina nos ensinou (condicionais, laços, listas e, principalmente, orientação a objetos) num jogo de verdade, com cara de Natal e um pouquinho de tensão. O jogo cumpre o que o projeto pedia: um personagem controlado pelo jogador, vários tipos de itens para coletar, um registro de quantos itens de cada tipo foram coletados (sempre visível na tela) e um código organizado em classes.
 
-**Feito por:** *Caio Leonardo - Davi Ariel - Mariana Vitória - Matheus Alves - Luís Filipe*
+**Feito por:** *Caio Leonardo - Davi Ariel - Luís Filipe - Mariana Vitória - Matheus Alves - Silvio Oliveira*
 
-## 2. Descrição e objetivo
+## 2. Imagens do jogo
+<p align="center">
+  <img src="assets/tela_inicial.png" width="45%">
+  <img src="assets/tela_historia.png" width="45%">
+</p>
+
+<p align="center">
+  <img src="assets/tela_vitoria.png" width="45%">
+  <img src="assets/tela_game_over.png" width="45%">
+</p>
+
+## 3. Descrição e objetivo
 
 Numa oficina escondida sob o gelo, as engrenagens que mantêm o Natal funcionando travaram de repente. As luzes se apagaram e o Papai Noel ficou preso numa sala selada, bem no meio de um labirinto. Quem pode ajudar? O **Byte**, um cachorrinho de gorro e cachecol de Natal.
 
@@ -19,7 +30,7 @@ Seu objetivo é atravessar os labirintos **no escuro**, pegar a chave e chegar a
 - Chegou até o Papai Noel? **Vitória!** 🎅
 - O tempo zerou? **Game over.** Mas dá para tentar de novo.
 
-## 3. Itens e coletáveis
+## 4. Itens e coletáveis
 
 | Item | Quantos | O que faz |
 |---|---|---|
@@ -30,13 +41,15 @@ Seu objetivo é atravessar os labirintos **no escuro**, pegar a chave e chegar a
 
 No topo da tela, um painel mostra o tempo que resta e quantos itens de cada tipo você já pegou (por exemplo, `2/4`).
 
-## 4. Tecnologias e bibliotecas
+## 5. Tecnologias e bibliotecas
 
-- **Python 3** (usamos a versão 3.9)
-- **pygame 2.6.1**: janela, desenho, teclado, colisões, tempo e áudio (`pygame.mixer`)
-- **VS Code** para programar e **Git/GitHub** para trabalhar em grupo
-- **Arte em pixel art** feita especialmente para o jogo (personagem, itens, telas e texturas)
-- Código organizado em classes e módulos: `Jogador`, `Coletavel`, `HUD`, além dos módulos do labirinto e da escuridão
+Escolhemos poucas ferramentas, todas simples e adequadas para um projeto de disciplina:
+
+- **Python 3** (versão 3.9): é a linguagem da disciplina, e a sintaxe clara deixou o código fácil de ler e de dividir entre o grupo.
+- **pygame 2.6.1**: é uma biblioteca feita para jogos 2D. Ela já traz janela, desenho de imagens, leitura do teclado, retângulos para colisão (`Rect`), controle de FPS e áudio (`pygame.mixer`). Com isso, pudemos focar na lógica do jogo em vez de criar tudo do zero. Para um jogo 2D simples, não precisávamos de um framework maior.
+- **VS Code**: editor com terminal integrado e suporte a Git, tudo no mesmo lugar.
+- **Git e GitHub**: guardam o histórico do projeto, deixam cada pessoa mexer em arquivos diferentes sem sobrescrever o trabalho dos outros e servem de backup.
+- **Pixel art**: estilo que combina com jogo 2D e que dá para fazer com poucos pixels (os sprites têm de 16 a 24 px), com personagem, itens, telas e texturas feitos especialmente para o jogo.
 
 **Como rodar:**
 
@@ -49,7 +62,7 @@ pip install pygame
 python3 jogo.py
 ```
 
-## 5. Mecânicas e funcionalidades
+## 6. Mecânicas e funcionalidades
 
 **Controles**
 
