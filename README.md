@@ -102,7 +102,7 @@ O jogo possui duas condições principais de encerramento:
 | 💡 **Pisca-pisca** | 4 | Acende o labirinto inteiro por 4 segundos |
 | ⏱️ **Relógio** | 4 | Dá +10 segundos no tempo |
 | 🔑 **Chave** | 1 | Abre a sala em que o Papai Noel está preso |
-| 🎅 **Papai Noel** | 1 | É o objetivo: após pegar a chave, ao encontra-lo, você vence |
+| 🎅 **Papai Noel** | 1 | Após coletar a chave, o jogador deve encontrar o Papai Noel para concluir a missão e vencer o jogo |
 
 No topo da tela, um painel mostra o tempo que resta e quantos itens de cada tipo você já pegou (por exemplo, `2/4`).
 
@@ -110,7 +110,7 @@ No topo da tela, um painel mostra o tempo que resta e quantos itens de cada tipo
 
 Para o desenvolvimento do projeto, foram escolhidas ferramentas acessíveis e adequadas às necessidades da disciplina. Cada uma contribuiu para uma etapa da construção do jogo:
 
-- Python 3 (versão 3.9): linguagem de programação utilizada na disciplina. 
+- Python 3 (versão 3.9): linguagem de programação utilizada na disciplina e no desenvolvimento da lógica do jogo, incluindo movimentação, regras e interação com os elementos do cenário
 
 - Pygame 2.6.1: biblioteca utilizada para o desenvolvimento de jogos em 2D. Ela oferece recursos como criação de janelas, exibição de imagens, leitura de comandos do teclado, detecção de colisões por meio de objetos Rect, controle de FPS e reprodução de áudio. Dessa forma, foi possível concentrar o desenvolvimento na lógica e nas funcionalidades do jogo, sem precisar implementar esses recursos do zero.
 
