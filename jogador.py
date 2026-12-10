@@ -1,4 +1,4 @@
-#classe Jogador (o Byte)
+#classe Jogador (o Byte): Movimento, colisão e animação 
 import pygame as py
 
 class Jogador:
@@ -16,8 +16,8 @@ class Jogador:
             self.y,
             self.largura,
             self.altura
-        )
-        folha = py.image.load("assets/byte_sprites.png").convert_alpha()
+        ) 
+        folha = py.image.load("assets/byte_sprites.png").convert_alpha() #Recorta os sprites: 4 direções x 3 quadros
         nomes = ["baixo", "esquerda", "direita", "cima"]
         self.quadros = {}
         for linha, nome in enumerate(nomes):
@@ -78,7 +78,8 @@ class Jogador:
         else:
             self.contador_anim = 0
 
-        self.rect.x += dx
+        #Movimento e colisão no eixo X
+        self.rect.x += dx 
 
         for parede in paredes:
             if self.rect.colliderect(parede):
@@ -86,7 +87,7 @@ class Jogador:
                     self.rect.right = parede.left
                 elif dx < 0:
                     self.rect.left = parede.right 
-
+        #Movimento e colisão no eixo Y
         self.rect.y += dy
 
         for parede in paredes:

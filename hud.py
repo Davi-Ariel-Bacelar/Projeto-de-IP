@@ -1,4 +1,4 @@
-#classe HUD
+#classe HUD: Tempo e contadores na tela
 
 import pygame as py
 
@@ -21,12 +21,14 @@ class HUD:
       self.sprites[tipo] = py.transform.scale(quadro, (32, 32))
 
   def desenhar (self, tela, tempo_restante, contagem=None, totais=None):
+    #Fundo e borda do painel 
     painel = (10, 10, 640, 70)
     py.draw.rect(tela, (8, 16, 42), painel, border_radius=12)
     py.draw.rect(tela, (224, 181, 58), painel, 3, border_radius=12)
     texto = self.font.render (str(tempo_restante), True, self.cor)
     tela.blit(texto, (20,20))
-    
+
+    #Contadores (coletados/total) de luzes, relogio e chave
     if contagem is not None and totais is not None:
 
       posicoes = {
