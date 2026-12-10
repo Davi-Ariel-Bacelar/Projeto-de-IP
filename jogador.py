@@ -52,14 +52,14 @@ class Jogador:
         dx = 0
         dy = 0
 
-        if teclas[py.K_LEFT]:
+        if teclas[py.K_LEFT] or teclas[py.K_a]:
             dx -= self.velocidade
-        if teclas[py.K_RIGHT]:
+        if teclas[py.K_RIGHT] or teclas[py.K_d]:
             dx += self.velocidade
         
-        if teclas[py.K_UP]:
+        if teclas[py.K_UP] or teclas[py.K_w]:
             dy -= self.velocidade
-        if teclas[py.K_DOWN]:
+        if teclas[py.K_DOWN] or teclas[py.K_s]:
             dy += self.velocidade
 
         # direção e animação
