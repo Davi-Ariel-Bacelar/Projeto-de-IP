@@ -143,4 +143,57 @@ python3 jogo.py
 
 ---
 
+## 7. Arquitetura do projeto
+Dividimos o código por assunto: cada arquivo cuida de uma parte do jogo. Assim, cada pessoa do grupo podia mexer no seu pedaço sem atrapalhar o trabalho dos outros.
+
+```
+Projeto-de-IP/
+├── main.py              # ponto de entrada: laço principal, estados e regras do jogo
+├── jogador.py           # classe Jogador (o Byte): movimento, colisão e animação
+├── coletaveis.py        # classe Coletavel: pisca-pisca, relógio, chave e Papai Noel
+├── labirinto.py         # mapas do labirinto e funções que criam e desenham as paredes
+├── escuridao.py         # efeito de escuridão em volta do Byte
+├── hud.py               # classe HUD: tempo e contadores no topo da tela
+├── configuracoes.py     # constantes do jogo (zoom, tempo de vida, duração da luz...)
+├── README.md            # este arquivo
+├── .gitignore           # o que o Git deve ignorar (como o ambiente virtual)
+└── assets/              # todas as imagens e sons
+    ├── byte_sprites.png      # folha do Byte: 4 direções x 3 quadros
+    ├── byte.png              # Byte parado, olhando para baixo
+    ├── luzes.png             # pisca-pisca (coletável)
+    ├── relogio.png           # relógio (coletável)
+    ├── chave.png             # chave (coletável)
+    ├── papai_noel.png        # Papai Noel (coletável)
+    ├── chao.png              # textura do chão de gelo
+    ├── parede.png            # 4 tipos de bloco de parede
+    ├── tela_inicial.png      # tela inicial
+    ├── tela_historia.png     # tela "como jogar"
+    ├── tela_vitoria.png      # tela de vitória
+    ├── tela_game_over.png    # tela de game over
+    ├── musica_labirinto.wav  # música de fundo
+    └── jogando1.png, jogando2.png, labirinto_*.png   # imagens ilustrativas do README
+```
+
+**Quem usa quem**
+
+```
+main.py ──► configuracoes.py   (constantes)
+   ├──────► labirinto.py       (mapas e paredes)
+   ├──────► jogador.py         (o Byte)
+   ├──────► coletaveis.py      (os itens)
+   ├──────► escuridao.py       (a escuridão)
+   └──────► hud.py             (o painel do topo)
+```
+
+O `main.py` é o único que conhece todos os outros. Os demais arquivos são independentes entre si: só dependem do pygame. Isso deixa cada parte simples de entender e de testar sozinha.
+
+**Como as peças se encaixam**
+
+1. O `main.py` abre a janela, carrega as imagens, monta o cenário uma única vez (chão e paredes) e cria o Byte, os coletáveis e o HUD.
+2. Em seguida, entra no **laço principal**, que roda 60 vezes por segundo: lê o teclado, atualiza o tempo, o movimento e as coletas e desenha tudo.
+3. Uma variável `estado` (inicial, história, jogando, vitória ou morte) decide o que aparece na tela.
+4. O desenho é feito em **camadas**, de baixo para cima: cenário, itens, Byte, câmera com zoom, escuridão e, por último, o HUD.
+5. O mapa grande é desenhado numa superfície à parte. A câmera recorta um pedaço dela, centrado no Byte, e amplia na tela.
+
+**Orientação a objetos:** o Byte (`Jogador`), cada item do mapa (`Coletavel`) e o painel de informações (`HUD`) são objetos de classes próprias, com seus dados e comportamentos guardados dentro delas. O que não pertence a um objeto específico, como criar as paredes e a escuridão, ficou em funções.
 Feito com carinho (e bastante frio) por um grupo de estudantes. Boa sorte no escuro! 🐶🎁
