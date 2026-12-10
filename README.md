@@ -11,15 +11,75 @@ A ideia foi juntar tudo o que a disciplina nos ensinou (condicionais, laços, li
 **Feito por:** *Caio Leonardo - Davi Ariel - Luís Filipe - Mariana Vitória - Matheus Alves - Silvio Oliveira*
 
 ## 2. Imagens do jogo
-<p align="center">
-  <img src="assets/tela_inicial.png" width="45%">
-  <img src="assets/tela_historia.png" width="45%">
-</p>
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="assets/tela_inicial.png" width="100%">
+      <br>
+      <b>Tela inicial</b>
+    </td>
+    <td align="center">
+      <img src="assets/tela_historia.png" width="100%">
+      <br>
+      <b>História do jogo</b>
+    </td>
+  </tr>
+</table>
 
-<p align="center">
-  <img src="assets/tela_vitoria.png" width="45%">
-  <img src="assets/tela_game_over.png" width="45%">
-</p>
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="assets/jogando1.png" width="96%">
+      <br>
+      <b>Jogando</b>
+    </td>
+    <td align="center">
+      <img src="assets/jogando2.png" width="100%">
+      <br>
+      <b>Jogando</b>
+    </td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="assets/labirinto_fechado.png" width="100%">
+      <br>
+      <b>Labirinto fechado (ainda não pegou a chave)</b>
+    </td>
+    <td align="center">
+      <img src="assets/labirinto_aberto.png" width="94%">
+      <br>
+      <b>Labirinto aberto (já pegou a chave)</b>
+    </td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="assets/labirinto_todo.png" width="100%">
+      <br>
+      <b>Vista do labirinto completo do jogo</b>
+    </td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="assets/tela_vitoria.png" width="100%">
+      <br>
+      <b>Tela da vitória</b>
+    </td>
+    <td align="center">
+      <img src="assets/tela_game_over.png" width="100%">
+      <br>
+      <b>Tela Game Over</b>
+    </td>
+  </tr>
+</table>
 
 ## 3. Descrição e objetivo
 
