@@ -202,18 +202,30 @@ Feito com carinho (e bastante frio) por um grupo de estudantes. Boa sorte no esc
 
 **Frente do projeto**                          
 Laços principal e estados do jogo (main.py) - Davi Ariel e Caio Leonardo
+
 O Byte: movimento e colisão (jogador.py) - Mariana Vitória e Silvio Oliveira
+
 Itens coletáveis (coletaveis.py) - Caio Leonardo e Silvio Oliveira
+
 Labirinto e escuridão (labirinto.py, escuridao.py) - Luis Filipe e Matheus Alves
+
 HUD e configurações (hud.py, configuracoes.py) - Matheus Alves e Mariana Vitória
-Arte, telas, sons e README (assets/) - Davi Ariel e Luis Filipe 
+
+Arte, telas, sons e README (assets/) - Davi Ariel e Luis Filipe
+
 
 **Desafios e erros enfrentados**
 
-**Maior erro**                  **Maior desafio**                      **Lições aprendidas**
-Como lidaram com ele?           O maior desafio foi lidar com          O que o grupo leva do projeto?
-O maior erro foi?               uma biblioteca nova (Pygame).          1. ideia boa é ideia aplicável;
-                                Lidamos utilizando, principal-         2. Organização, disciplina e trabalho em equipe é a chave
-                                mente, a documentação que está            para o sucesso;
-                                disponível no site oficial do          3. Está aberto a novos aprendizados é essencial para o
-                                Python.                                amadurecimento intelectual e profissional.
+**Maior erro**                                        
+Como lidaram com ele?                     
+O maior erro foi?                         
+
+**Maior desafio**
+O maior desafio foi lidar com uma biblioteca nova (Pygame). Lidamos utilizando, principalmente, a documentação que está disponível no site oficial do Python.     
+
+**Lições aprendidas** 
+O que o grupo leva do projeto?
+1. Ideia boa é ideia aplicável;
+2. Organização, disciplina e trabalho em equipe é a chave para o sucesso;
+3. Está aberto a novos aprendizados é essencial para o amadurecimento intelectual e profissional.
+
