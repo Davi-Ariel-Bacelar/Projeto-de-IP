@@ -1,4 +1,4 @@
-#classe Jogo
+# Arquivo principal: laço do jogo, telas e regras
 import pygame as py
 from jogador import Jogador
 from labirinto import gerar_paredes, desenhar_paredes, mapa2
@@ -7,18 +7,20 @@ from configuracoes import *
 from escuridao import criar_vinheta
 from hud import HUD
 
+#Inicializa a janela do jogo 
 py.init()
 
-
+#Efeito vinheta de escurecimento do mapa
 vinheta = criar_vinheta(1200, 600, 130, escuridao) #o ultimo valor é o tanto que o mapa fica escuro!!!!
 
 tela = py.display.set_mode((1200, 600))
 py.display.set_caption("Byte: O Resgate do Papai Noel") 
 
-        
+#Variações de tamanho do mapa e adaptação para zoom no personagem
 mundo = py.Surface((1300, 600))           # o mapa inteiro
 visao = py.Surface((1200 // ZOOM, 600 // ZOOM))   # o pedaço que aparece
 
+#Tempo, HUD, Jogador e paredes
 relogio = py.time.Clock()
 
 hud = HUD()
@@ -75,6 +77,7 @@ totais = {
     "chave": sum(item.tipo == "chave" for item in coletaveis) 
 }
 
+#TELAS, MÚSICA E ESTADO INICIAL
 executando = True
 
 imagem_inicial = py.image.load("assets/tela_inicial.png").convert()
@@ -88,8 +91,9 @@ py.mixer.music.set_volume(0.5)
 #pisca pisca acende o mapa
 tempo_luz = 0
 
+#Laço principal do jogo 
 while executando:
-
+#Eventos (fechar, ENTER, ESC)
     for evento in py.event.get():
         if evento.type == py.QUIT:
             executando = False    
@@ -101,6 +105,7 @@ while executando:
                     estado = "jogando"
                     py.mixer.music.play(-1)
                 elif estado == "vitoria" or estado == "morte":
+                    # Reinicia a partida
                     tempo_restante = TEMPO_DE_VIDA
                     acumulador_ms = 0
                     tempo_luz = 0
@@ -125,6 +130,7 @@ while executando:
     elif estado == "morte":
         tela.blit(imagem_morte, (0, 0))
     elif estado == "jogando":
+        #Contagem do tempo restante
         if tempo_restante > 0:
             acumulador_ms += ms
             if acumulador_ms >= 1000:
@@ -171,7 +177,7 @@ while executando:
         visao.blit(mundo, (visao.get_width() // 2 - byte.rect.centerx,
                            visao.get_height() // 2 - byte.rect.centery))
         tela.blit(py.transform.scale(visao, tela.get_size()), (0, 0))
-
+        #Escuridão e Pisca-pisca
         if tempo_luz > 0:
             tempo_luz -= ms  
         else:
