@@ -196,9 +196,8 @@ O `main.py` é o único que conhece todos os outros. Os demais arquivos são ind
 5. O mapa grande é desenhado numa superfície à parte. A câmera recorta um pedaço dela, centrado no Byte, e amplia na tela.
 
 **Orientação a objetos:** o Byte (`Jogador`), cada item do mapa (`Coletavel`) e o painel de informações (`HUD`) são objetos de classes próprias, com seus dados e comportamentos guardados dentro delas. O que não pertence a um objeto específico, como criar as paredes e a escuridão, ficou em funções.
-Feito com carinho (e bastante frio) por um grupo de estudantes. Boa sorte no escuro! 🐶🎁
 
-**Divisão dos Trabalhos**
+## 8. Divisão dos Trabalhos
 
 **Frente do projeto**                          
 Laços principais e estado do jogo (main.py) - Davi Ariel e Caio Leonardo
@@ -229,3 +228,4 @@ O que o grupo leva do projeto?
 2. Organização, disciplina e trabalho em equipe é a chave para o sucesso;
 3. Está aberto a novos aprendizados é essencial para o amadurecimento intelectual e profissional.
 
+Feito com carinho (e bastante frio) por um grupo de estudantes. Boa sorte no escuro! 🐶🎁
