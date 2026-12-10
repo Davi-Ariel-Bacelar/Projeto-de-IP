@@ -1,77 +1,73 @@
-# Projeto de Introdução à Programação
-### Byte: O Resgate do Papai Noel
+# 🎄 Byte: O Resgate do Papai Noel
 
-Jogo 2D em Python (pygame), feito em grupo para a disciplina de Introdução a Programação.
+![Tela inicial do jogo](assets/tela_inicial.png)
 
-O Byte precisa atravessar um labirinto às escuras, pegar a chave e abrir a sala final para resgatar o Papai Noel, tudo contra o relógio.
+## 1. Sobre o projeto
 
-### Objetivo
+**Byte: O Resgate do Papai Noel** é um jogo 2D em Python, feito em grupo para a cadeira de **Introdução à Programação** (CIn – UFPE).
 
-O Papai Noel está preso numa sala trancada no fim de um labirinto de gelo. O Byte tem que chegar até lá antes que o tempo acabe, pegando a chave pelo caminho.
+A ideia foi juntar tudo o que a disciplina nos ensinou (condicionais, laços, listas e, principalmente, orientação a objetos) num jogo de verdade, com cara de Natal e um pouquinho de tensão. O jogo cumpre o que o projeto pedia: um personagem controlado pelo jogador, vários tipos de itens para coletar, um registro de quantos itens de cada tipo foram coletados (sempre visível na tela) e um código organizado em classes.
 
-Vitória: abrir a porta e resgatar o Papai Noel.
-Derrota (game over): o tempo chegar a 0.
+**Feito por:** *Caio Leonardo - Davi Ariel - Mariana Vitória - Matheus Alves - Luís Filipe*
 
-### História
+## 2. Descrição e objetivo
 
-#### I. O silêncio das engrenagens
-Existe uma oficina no extremo do mundo, escondida sob o gelo, onde o tempo nunca foi um
-problema. Suas engrenagens douradas giram desde antes de qualquer calendário, e é delas
-que depende a noite mais longa do ano.
-Até que, numa madrugada, elas pararam.
-Primeiro veio um estalo, depois um rangido profundo que atravessou os corredores de gelo.
-As luzes se apagaram uma a uma, as portas se fecharam por dentro, e a sala onde o Papai
-Noel trabalhava foi selada por trancas que ninguém jamais havia visto. Ninguém sabe ao
-certo o que causou a falha. Alguns dizem que uma peça muito antiga se rompeu. Outros
-juram ter ouvido, dentro das paredes, uma engrenagem girando sozinha, ao contrário.
+Numa oficina escondida sob o gelo, as engrenagens que mantêm o Natal funcionando travaram de repente. As luzes se apagaram e o Papai Noel ficou preso numa sala selada, bem no meio de um labirinto. Quem pode ajudar? O **Byte**, um cachorrinho de gorro e cachecol de Natal.
 
-#### II. Quem restou
-Em toda a oficina, apenas um ainda se movia: Byte. Ninguém se lembra de quando ele
-chegou, só de que sempre esteve por perto, atento, quieto, esperando por uma noite como
-essa.
-Byte não sabe consertar as engrenagens. Mas tem coragem e uma certeza: a sala trancada fica
-no fim do labirinto, e todo labirinto, por pior que seja, tem fim.
-#### Ou o Papai Noel é resgatado, ou a noite nunca chegará ao amanhecer.
+Seu objetivo é atravessar os labirintos **no escuro**, pegar a chave e chegar até o Papai Noel antes que o **tempo** acabe.
 
-#### III. O labirinto às escuras
-Os corredores de gelo, antes iluminados, agora são breu. Byte só enxerga o que está a poucos
-passos dele, um pequeno círculo de luz que as paredes cortam sem piedade. Além disso,
-nada: nem o caminho, nem o perigo, nem a saída.
-O labirinto tem duas câmaras quadradas, ligadas por um corredor estreito. Em cada uma,
-anéis de gelo se fecham em volta de um núcleo escondido, e quem entra pela esquerda só
-chega à sala trancada, à direita, depois de atravessar as duas.
-E há o tempo. Mesmo quebradas, as engrenagens ainda sustentam uma contagem regressiva
-que ninguém consegue parar. Quando ela chegar ao fim, a oficina se fechará para sempre,
-com o Papai Noel lá dentro.
+- Chegou até o Papai Noel? **Vitória!** 🎅
+- O tempo zerou? **Game over.** Mas dá para tentar de novo.
 
-#### IV. O que o caminho guarda
-Ao longo do labirinto, algumas coisas ficaram para trás, como se alguém tivesse deixado
-pistas.
-O *relógio.* Num beco sem saída, longe do caminho certo, repousa um relógio que parece não
-pertencer a este lugar. Quem se desvia até ele perde tempo precioso. Mas, ao tocá-lo, a
-contagem recomeça do início. Seria uma armadilha ou uma dádiva? Depende de quem
-consegue voltar.
-*O pisca-pisca.* Fios de luzes de Natal esquecidos pelo chão ainda guardam um resto de
-carga. Ao toque do Byte, eles piscam por dez segundos, em lampejos que revelam o labirinto
-e somem, deixando a escuridão voltar entre um clarão e outro. Quem quiser aproveitar
-precisa memorizar o que viu.
-*A chave.* Em algum canto, uma chave dourada espera. É a única que abre a sala selada. Sem
-ela, nada se move.
+## 3. Itens e coletáveis
 
-#### V. A sala trancada
-No fim do labirinto, Byte encontra a porta: dourada, pesada, cercada de engrenagens
-imóveis. Com a chave, ela cede. Lá dentro, ao lado do trenó, o Papai Noel espera, cansado,
-mas vivo. As luzes voltam. As engrenagens, uma a uma, retomam o movimento. A oficina desperta.
-#### Mas, enquanto todos celebram, Byte nota algo que ninguém mais vê: no fundo do salão, uma única engrenagem ainda gira no sentido contrário. Teria sido mesmo um defeito?
+| Item | Quantos | O que faz |
+|---|---|---|
+| 💡 **Pisca-pisca** | 4 | Acende o labirinto inteiro por 4 segundos |
+| ⏱️ **Relógio** | 4 | Dá +10 segundos no tempo |
+| 🔑 **Chave** | 1 | Abre o caminho até o Papai Noel |
+| 🎅 **Papai Noel** | 1 | É o objetivo: ao encontrá-lo, você vence |
 
-### Da história ao jogo
+No topo da tela, um painel mostra o tempo que resta e quantos itens de cada tipo você já pegou (por exemplo, `2/4`).
 
-![Tabela da História ao jogo](assets/Da_historia_ao_jogo.png)
+## 4. Tecnologias e bibliotecas
 
-### O cenário: o labirinto da oficina
-O labirinto base tem duas câmaras quadradas com anéis concêntricos, ligadas por um
-corredor. O Byte entra pela caverna, à esquerda, e a sala do Papai Noel, trancada, fica na
-saída da direita. A chave está no coração da câmara da esquerda. O relógio está num beco
-sem saída da câmara da direita, fora do caminho certo.
+- **Python 3** (usamos a versão 3.9)
+- **pygame 2.6.1**: janela, desenho, teclado, colisões, tempo e áudio (`pygame.mixer`)
+- **VS Code** para programar e **Git/GitHub** para trabalhar em grupo
+- **Arte em pixel art** feita especialmente para o jogo (personagem, itens, telas e texturas)
+- Código organizado em classes e módulos: `Jogador`, `Coletavel`, `HUD`, além dos módulos do labirinto e da escuridão
 
-![Labirinto](assets/Labirinto.png)
+**Como rodar:**
+
+```bash
+git clone https://github.com/Davi-Ariel-Bacelar/Projeto-de-IP.git
+cd Projeto-de-IP
+python3 -m venv .venv
+source .venv/bin/activate      # no Windows: .venv\Scripts\activate
+pip install pygame
+python3 jogo.py
+```
+
+## 5. Mecânicas e funcionalidades
+
+**Controles**
+
+| Tecla | O que faz |
+|---|---|
+| ← ↑ → ↓ | Move o Byte |
+| ENTER | Avança nas telas (início → como jogar → jogo) |
+
+**Como o jogo funciona**
+
+- **Contagem regressiva:** são 45 segundos para resgatar o Papai Noel. Os relógios espalhados pelo mapa ajudam a ganhar tempo.
+- **Escuridão:** o jogo começa todo apagado. Só dá para enxergar um pequeno círculo de luz em volta do Byte. Os pisca-piscas iluminam tudo por alguns instantes.
+- **Chave:** ao pegá-la, uma parte do labirinto se abre e o caminho até o Papai Noel fica livre.
+- **Colisões:** o Byte não atravessa as paredes. Dá para esbarrar e perder segundos preciosos!
+- **Câmera:** ela segue o Byte pelo mapa, com um zoom que deixa tudo mais perto e mais tenso.
+- **Telas:** inicial, como jogar, vitória e game over, todas com visual natalino.
+- **Som:** música de fundo no labirinto e um "ho ho ho" quando o Papai Noel é resgatado.
+
+---
+
+Feito com carinho (e bastante frio) por um grupo de estudantes. Boa sorte no escuro! 🐶🎁
