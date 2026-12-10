@@ -113,8 +113,7 @@ while executando:
                         contagem[tipo] = 0
                     estado = "jogando"
             elif evento.key == py.K_ESCAPE:
-                if estado == "vitoria" or estado == "morte":
-                    executando = False
+                executando = False
                     
     teclas = py.key.get_pressed()
     if estado == "inicial":
