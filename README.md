@@ -6,7 +6,7 @@
 
 **Byte: O Resgate do Papai Noel** é um jogo 2D em Python, feito em grupo para a cadeira de **Introdução à Programação** (CIn – UFPE).
 
-A proposta do projeto foi aplicar, de forma prática, os principais conteúdos estudados ao longo da disciplina, como estruturas condicionais, laços de repetição, listas e, principalmente, programação orientada a objetos. Para isso, desenvolvemos um jogo com temática natalina, que busca unir os conhecimentos adquiridos em sala de aula a uma experiência interativa e divertida, na qual o jogador precisa utilizar o raciocínio e a atenção para superar os desafios apresentados.
+A proposta do projeto foi aplicar, de forma prática, os principais conteúdos estudados ao longo da disciplina, como estruturas condicionais, laços de repetição, listas e programação orientada a objetos. Para isso, desenvolvemos um jogo com temática natalina, que busca unir os conhecimentos adquiridos em sala de aula a uma experiência interativa e divertida, na qual o jogador precisa utilizar o raciocínio e a atenção para superar os desafios apresentados.
 
 O jogador controla um personagem que deve percorrer o cenário em busca de diferentes tipos de itens. À medida que os itens são encontrados e coletados, o jogo atualiza automaticamente um contador que informa a quantidade de cada tipo de item coletado, mantendo esses dados sempre visíveis na tela. Além disso, o código foi estruturado em classes, utilizando os conceitos de programação orientada a objetos para organizar melhor os elementos e o funcionamento do jogo.
 
