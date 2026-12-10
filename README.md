@@ -201,7 +201,7 @@ Feito com carinho (e bastante frio) por um grupo de estudantes. Boa sorte no esc
 **Divisão dos Trabalhos**
 
 **Frente do projeto**                          
-Laços principal e estados do jogo (main.py) - Davi Ariel e Caio Leonardo
+Laços principais e estado do jogo (main.py) - Davi Ariel e Caio Leonardo
 
 O Byte: movimento e colisão (jogador.py) - Mariana Vitória e Silvio Oliveira
 
