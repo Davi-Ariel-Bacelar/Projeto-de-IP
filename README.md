@@ -6,7 +6,9 @@
 
 **Byte: O Resgate do Papai Noel** é um jogo 2D em Python, feito em grupo para a cadeira de **Introdução à Programação** (CIn – UFPE).
 
-A ideia foi juntar tudo o que a disciplina nos ensinou (condicionais, laços, listas e, principalmente, orientação a objetos) num jogo de verdade, com cara de Natal e um pouquinho de estimulação cognitiva, neural e tensão. O jogo cumpre, não só o que o projeto pedia, mas promove, também, a interação inteligente entre máquina e usuário, um "up" que faz da nossa proposta ser diferente, que pode ser resumido em: um personagem controlado pelo jogador, vários tipos de itens para coletar, um registro de quantos itens de cada tipo foram coletados (sempre visível na tela) e um código organizado em classes.
+A proposta do projeto foi aplicar, de forma prática, os principais conteúdos estudados ao longo da disciplina, como estruturas condicionais, laços de repetição, listas e, principalmente, programação orientada a objetos. Para isso, desenvolvemos um jogo com temática natalina, que busca unir os conhecimentos adquiridos em sala de aula a uma experiência interativa e divertida, na qual o jogador precisa utilizar o raciocínio e a atenção para superar os desafios apresentados.
+
+O jogador controla um personagem que deve percorrer o cenário em busca de diferentes tipos de itens. À medida que os itens são encontrados e coletados, o jogo atualiza automaticamente um contador que informa a quantidade de cada tipo de item coletado, mantendo esses dados sempre visíveis na tela. Além disso, o código foi estruturado em classes, utilizando os conceitos de programação orientada a objetos para organizar melhor os elementos e o funcionamento do jogo.
 
 **Feito por:** *Caio Leonardo - Davi Ariel - Luís Filipe - Mariana Vitória - Matheus Alves - Silvio Oliveira*
 
@@ -83,12 +85,15 @@ A ideia foi juntar tudo o que a disciplina nos ensinou (condicionais, laços, li
 
 ## 3. Descrição e objetivo
 
-Numa oficina escondida sob o gelo, as engrenagens que mantêm o Natal funcionando travaram de repente. As luzes se apagaram e o Papai Noel ficou preso numa sala selada, bem no meio de um labirinto. Quem pode ajudar? O **Byte**, um cachorrinho de gorro e cachecol de Natal.
+Em uma oficina escondida sob o gelo, as engrenagens responsáveis pelo funcionamento do Natal pararam de funcionar. As luzes se apagaram e o Papai Noel ficou preso em uma sala isolada, localizada no centro de um labirinto. Para resolver essa situação, o personagem Byte, mascote da disciplina e um cachorrinho que usa gorro e cachecol natalinos, precisa entrar em ação!
 
-Seu objetivo é atravessar os labirintos **no escuro**, pegar a chave e chegar até o Papai Noel antes que o **tempo** acabe.
+O objetivo do jogador é controlar Byte pelos labirintos, explorando o cenário no escuro, encontrando a chave necessária para abrir a sala e alcançar o Papai Noel antes que o tempo disponível acabe.
 
-- Chegou até o Papai Noel? **Vitória!** 🎅
-- O tempo zerou? **Game over.** Mas dá para tentar de novo.
+O jogo possui duas condições principais de encerramento:
+
+-Vitória: quando o jogador consegue encontrar a chave e chegar até o Papai Noel dentro do tempo estabelecido.
+
+-Game Over: quando o tempo acaba antes de o objetivo ser concluído. Nesse caso, o jogador pode iniciar uma nova tentativa.
 
 ## 4. Itens e coletáveis
 
@@ -96,20 +101,24 @@ Seu objetivo é atravessar os labirintos **no escuro**, pegar a chave e chegar a
 |---|---|---|
 | 💡 **Pisca-pisca** | 4 | Acende o labirinto inteiro por 4 segundos |
 | ⏱️ **Relógio** | 4 | Dá +10 segundos no tempo |
-| 🔑 **Chave** | 1 | Abre o caminho até o Papai Noel |
-| 🎅 **Papai Noel** | 1 | É o objetivo: ao encontrá-lo, você vence |
+| 🔑 **Chave** | 1 | Abre a sala em que o Papai Noel está preso |
+| 🎅 **Papai Noel** | 1 | É o objetivo: após pegar a chave, ao encontra-lo, você vence |
 
 No topo da tela, um painel mostra o tempo que resta e quantos itens de cada tipo você já pegou (por exemplo, `2/4`).
 
 ## 5. Tecnologias e bibliotecas
 
-Escolhemos poucas ferramentas, todas simples e adequadas para um projeto de disciplina:
+Para o desenvolvimento do projeto, foram escolhidas ferramentas acessíveis e adequadas às necessidades da disciplina. Cada uma contribuiu para uma etapa da construção do jogo:
 
-- **Python 3** (versão 3.9): é a linguagem da disciplina, e a sintaxe clara deixou o código fácil de ler e de dividir entre o grupo.
-- **pygame 2.6.1**: é uma biblioteca feita para jogos 2D. Ela já traz janela, desenho de imagens, leitura do teclado, retângulos para colisão (`Rect`), controle de FPS e áudio (`pygame.mixer`). Com isso, pudemos focar na lógica do jogo em vez de criar tudo do zero. Para um jogo 2D simples, não precisávamos de um framework maior.
-- **VS Code**: editor com terminal integrado e suporte a Git, tudo no mesmo lugar.
-- **Git e GitHub**: guardam o histórico do projeto, deixam cada pessoa mexer em arquivos diferentes sem sobrescrever o trabalho dos outros e servem de backup.
-- **Pixel art**: estilo que combina com jogo 2D e que dá para fazer com poucos pixels (os sprites têm de 16 a 24 px), com personagem, itens, telas e texturas feitos especialmente para o jogo.
+-Python 3 (versão 3.9): linguagem de programação utilizada na disciplina. 
+
+-Pygame 2.6.1: biblioteca utilizada para o desenvolvimento de jogos em 2D. Ela oferece recursos como criação de janelas, exibição de imagens, leitura de comandos do teclado, detecção de colisões por meio de objetos Rect, controle de FPS e reprodução de áudio. Dessa forma, foi possível concentrar o desenvolvimento na lógica e nas funcionalidades do jogo, sem precisar implementar esses recursos do zero.
+
+-Visual Studio Code (VS Code): editor de código utilizado durante o desenvolvimento. Seus recursos, como terminal integrado e suporte ao Git, facilitaram a edição, a organização e a execução do projeto.
+
+-Git e GitHub: ferramentas utilizadas para o controle de versão e o compartilhamento dos arquivos. Elas permitiram acompanhar as alterações realizadas no código, organizar o trabalho em grupo e manter um histórico das diferentes etapas do desenvolvimento.
+
+-Pixel Art: estilo gráfico escolhido para a criação dos elementos visuais do jogo, por combinar com a proposta de um jogo em 2D. Os personagens, itens, cenários, telas e texturas foram desenvolvidos  para o projeto, utilizando sprites com dimensões entre 16 e 24 pixels.
 
 **Como rodar:**
 
@@ -133,18 +142,27 @@ python3 jogo.py
 
 **Como o jogo funciona**
 
-- **Contagem regressiva:** são 45 segundos para resgatar o Papai Noel. Os relógios espalhados pelo mapa ajudam a ganhar tempo.
-- **Escuridão:** o jogo começa todo apagado. Só dá para enxergar um pequeno círculo de luz em volta do Byte. Os pisca-piscas iluminam tudo por alguns instantes.
-- **Chave:** ao pegá-la, uma parte do labirinto se abre e o caminho até o Papai Noel fica livre.
-- **Colisões:** o Byte não atravessa as paredes. Dá para esbarrar e perder segundos preciosos!
-- **Câmera:** ela segue o Byte pelo mapa, com um zoom que deixa tudo mais perto e mais tenso.
-- **Telas:** inicial, como jogar, vitória e game over, todas com visual natalino.
-- **Som:** música de fundo no labirinto e um "ho ho ho" quando o Papai Noel é resgatado.
+O jogo apresenta diferentes mecânicas que tornam a experiência mais dinâmica e desafiadora. Cada recurso possui uma função específica e contribui para o cumprimento do objetivo principal: resgatar o Papai Noel antes que o tempo termine.
+
+-Contagem regressiva: o jogador tem 45 segundos para concluir o objetivo. Durante o percurso, é possível encontrar relógios espalhados pelo mapa, que acrescentam alguns segundos ao tempo disponível.
+
+-Sistema de escuridão: o labirinto começa completamente escuro, permitindo que o jogador enxergue apenas uma pequena área iluminada ao redor do Byte. Para ampliar temporariamente a visibilidade, é necessário coletar os pisca-piscas espalhados pelo cenário.
+
+-Chave: é um item essencial para avançar no jogo. Ao coletá-la, uma parte do labirinto é desbloqueada, permitindo o acesso ao caminho que leva até o Papai Noel.
+
+-Sistema de colisões: impede que o personagem atravesse as paredes do labirinto. Além disso, ao colidir com elas, o jogador perde alguns segundos, tornando a movimentação mais estratégica.
+
+-Câmera: acompanha os movimentos do Byte pelo mapa, utilizando um efeito de zoom que aproxima a visualização do cenário e permite acompanhar melhor o percurso do personagem.
+
+-Telas do jogo: o jogo possui telas de início, instruções, vitória e Game Over, todas com elementos visuais que seguem a temática natalina.
+
+-Áudio: conta com música de fundo durante a exploração do labirinto e um efeito sonoro com a expressão "Ho, ho, ho!" quando o Papai Noel é resgatado.
 
 ---
 
 ## 7. Arquitetura do projeto
-Dividimos o código por assunto: cada arquivo cuida de uma parte do jogo. Assim, cada pessoa do grupo podia mexer no seu pedaço sem atrapalhar o trabalho dos outros.
+
+O código foi organizado em diferentes arquivos, cada um responsável por uma parte específica do jogo. Essa divisão facilitou a organização do projeto e permitiu que os integrantes do grupo trabalhassem em diferentes partes do desenvolvimento de forma independente, reduzindo conflitos entre as alterações realizadas.
 
 ```
 Projeto-de-IP/
@@ -189,13 +207,17 @@ O `main.py` é o único que conhece todos os outros. Os demais arquivos são ind
 
 **Como as peças se encaixam**
 
-1. O `main.py` abre a janela, carrega as imagens, monta o cenário uma única vez (chão e paredes) e cria o Byte, os coletáveis e o HUD.
-2. Em seguida, entra no **laço principal**, que roda 60 vezes por segundo: lê o teclado, atualiza o tempo, o movimento e as coletas e desenha tudo.
-3. Uma variável `estado` (inicial, história, jogando, vitória ou morte) decide o que aparece na tela.
-4. O desenho é feito em **camadas**, de baixo para cima: cenário, itens, Byte, câmera com zoom, escuridão e, por último, o HUD.
-5. O mapa grande é desenhado numa superfície à parte. A câmera recorta um pedaço dela, centrado no Byte, e amplia na tela.
+-Inicialização: o arquivo main.py é responsável por abrir a janela do jogo, carregar as imagens, construir o cenário (chão e paredes) e criar os objetos principais, como o Byte, os itens coletáveis e o HUD (painel de informações).
 
-**Orientação a objetos:** o Byte (`Jogador`), cada item do mapa (`Coletavel`) e o painel de informações (`HUD`) são objetos de classes próprias, com seus dados e comportamentos guardados dentro delas. O que não pertence a um objeto específico, como criar as paredes e a escuridão, ficou em funções.
+-Laço principal: após a inicialização, o jogo entra em um laço de execução que funciona a 60 quadros por segundo. Nesse processo, são lidos os comandos do teclado e atualizados elementos como o tempo, a movimentação do personagem e a coleta de itens. Em seguida, todos os elementos são desenhados na tela.
+
+-Controle de estados: uma variável chamada estado determina qual tela ou situação do jogo deve ser apresentada. Entre os estados possíveis estão: inicial, história, jogando, vitória e morte (Game Over).
+
+-Organização da renderização: os elementos visuais são desenhados em camadas, seguindo uma ordem específica: primeiro o cenário, depois os itens coletáveis, o Byte, os efeitos de câmera e zoom, a escuridão e, por último, o HUD. Essa organização garante que cada elemento apareça corretamente na tela.
+
+-Sistema de câmera: como o mapa possui dimensões maiores que a janela do jogo, ele é desenhado em uma superfície separada. A câmera seleciona uma parte desse mapa, acompanhando a posição do Byte, e amplia essa área para exibi-la na tela.
+
+-Programação orientada a objetos: os principais elementos do jogo foram organizados em classes próprias. O personagem Byte é representado pela classe Jogador, os itens coletáveis pela classe Coletavel e o painel de informações pela classe HUD. Cada classe reúne os dados e as funcionalidades relacionados ao elemento que representa. Já os recursos que não pertencem diretamente a um objeto específico, como a criação das paredes e do efeito de escuridão, foram implementados por meio de funções.
 
 ## 8. Divisão dos Trabalhos
 
