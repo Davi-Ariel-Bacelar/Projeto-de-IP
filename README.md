@@ -213,7 +213,7 @@ HUD e configurações (hud.py, configuracoes.py) - Matheus Alves e Mariana Vitó
 Arte, telas, sons e README (assets/) - Davi Ariel e Luis Filipe
 
 
-**Desafios e erros enfrentados**
+## 9. Desafios e erros enfrentados
 
 **Maior erro**                                        
 Como lidaram com ele?                     
