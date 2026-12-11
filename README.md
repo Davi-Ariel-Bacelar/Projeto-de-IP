@@ -238,16 +238,18 @@ Arte, telas, sons e README (assets/) - Davi Ariel e Luis Filipe
 ## 9. Desafios e erros enfrentados
 
 **Maior erro**                                        
-Como lidaram com ele?                     
-O maior erro foi?                         
+Consideramos que não houveram grandes erros pela equipe, o trabalho seguiu um fluxo adequado
+                     
 
 **Maior desafio**
 O maior desafio foi lidar com uma biblioteca nova (Pygame). Lidamos utilizando, principalmente, a documentação que está disponível no site oficial do Python.     
 
 **Lições aprendidas** 
+
+1. Os comentários nos commits são muito importantes
+2. O código deve ser escrito para outra pessoa, não para quem está escrevendo
+
 O que o grupo leva do projeto?
-1. Ideia boa é ideia aplicável;
-2. Organização, disciplina e trabalho em equipe é a chave para o sucesso;
-3. Está aberto a novos aprendizados é essencial para o amadurecimento intelectual e profissional.
+A comunicação é muito importante para o bom andamento do projeto
 
 Feito com carinho (e bastante frio) por um grupo de estudantes. Boa sorte no escuro! 🐶🎁
