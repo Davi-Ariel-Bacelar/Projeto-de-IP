@@ -250,5 +250,3 @@ O maior desafio foi lidar com uma biblioteca nova (Pygame). Lidamos utilizando, 
 
 O que o grupo leva do projeto?
 A comunicação é muito importante para o bom andamento do projeto
-
-<h2 align="center">Feito com carinho (e bastante frio) por um grupo de estudantes. Boa sorte no escuro! 🐶🎁</h2>
