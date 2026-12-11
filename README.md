@@ -238,8 +238,7 @@ Arte, telas, sons e README (assets/) - Davi Ariel e Luis Filipe
 ## 9. Desafios e erros enfrentados
 
 **Maior erro**                                        
-Consideramos que não houveram grandes erros pela equipe, o trabalho seguiu um fluxo adequado
-                     
+Demoramos um pouco para chegar ao denominador comum em relação aos coletáveis, estrutura do jogo e enredo da história.
 
 **Maior desafio**
 O maior desafio foi lidar com uma biblioteca nova (Pygame). Lidamos utilizando, principalmente, a documentação que está disponível no site oficial do Python.     
