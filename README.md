@@ -156,7 +156,7 @@ O jogo apresenta diferentes mecânicas que tornam a experiência mais dinâmica 
 
 - Telas do jogo: o jogo possui telas de início, instruções, vitória e Game Over, todas com elementos visuais que seguem a temática natalina.
 
-- Áudio: conta com música de fundo durante a exploração do labirinto e um efeito sonoro com a expressão "Ho, ho, ho!" quando o Papai Noel é resgatado.
+- Áudio: conta com música de fundo durante a exploração do labirinto.
 
 ---
 
